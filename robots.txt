@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://assassins5412.github.io/sitemap.xml
