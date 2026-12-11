@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servidores para streamers</title>
+<meta name="claude:search" content="Pagina de venta de un servicio que arma y administra servidores de Minecraft para streamers y sus comunidades, con un launcher propio que baja los mods solo. Muestra que incluye, como funciona, un servidor de ejemplo y como pedir el tuyo. Estilo oscuro con colores neon, parecido a una landing de un servicio gamer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo, de gamer a streamer, sin vueltas
+   IDEA: la pantalla del launcher a punto de tocar JUGAR: el producto es la imagen
+   PICTURE: ventana del launcher con barra de progreso y boton JUGAR sobre un mundo de bloques
+   COLOUR and TYPE: negro del launcher, verde/azul/violeta/rojo del logo; Rubik + Pixelify Sans en botones
+   LAYOUT: portada con marca y launcher, problema, que incluye, pasos, ejemplo real, contacto */
+:root{color-scheme:dark;--bg:#0b0b10;--panel:#14141c;--panel2:#1c1c27;--line:#2a2a3a;--ink:#ecebf2;--mute:#a3a1b5;--g:#39ff5a;--b:#2f7bff;--p:#a24bff;--r:#ff2a3d}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:10px;border:0;background:var(--r);color:#fff;font:700 18px 'Pixelify Sans',Rubik,sans-serif;letter-spacing:.5px;text-decoration:none;cursor:pointer;box-shadow:0 0 0 0 rgba(255,42,61,.5)}
+.btn:hover{filter:brightness(1.1)}.btn:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.btn.alt{background:transparent;border:2px solid var(--line);color:var(--ink)}
+/* portada */
+.hero{background:radial-gradient(1200px 500px at 85% 0%,rgba(162,75,255,.22),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(57,255,90,.12),transparent 60%),var(--bg)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brand{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.brand img{width:96px;height:96px;flex:none;filter:drop-shadow(0 0 18px rgba(162,75,255,.45))}
+.brand strong{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.brand span{font-size:15px;color:var(--mute)}
+/* legales */
+.legal{background:var(--panel)}
+.legal details{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:12px}
+.legal summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:18px;min-height:44px}
+.legal summary:focus-visible{outline:3px solid var(--g);outline-offset:2px;border-radius:12px}
+.legal .txt{padding:0 18px 18px;color:#cfcde0;font-size:15px}
+.legal h4{margin:18px 0 6px;font-size:16px;color:var(--ink)}
+.legal .txt p,.legal .txt li{max-width:75ch}
+.legal ul{padding-left:18px;margin:0 0 10px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-bottom:10px}
+footer nav a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.hero p{font-size:19px;color:#cfcde0}
+.acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:24px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.trust li{position:relative;padding-left:28px;font-size:15px;font-weight:500;color:#d9d7e8}
+.trust li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b10' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+/* launcher dibujado */
+.lw{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(162,75,255,.15)}
+.lbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#101017;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:50%;background:#3a3a4d}
+.lmain{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.lside{background:var(--panel);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.lside img{width:72px;height:72px;border-radius:50%;margin:0 auto 10px;display:block}
+.lside span{font-size:14px;font-weight:700;padding:8px 10px;border-radius:8px;color:var(--mute)}
+.lside span.on{background:var(--panel2);color:var(--ink)}
+.scene{position:relative;aspect-ratio:16/10;background:linear-gradient(#1b1640,#3a1f5c 55%,#0f2a1c 56%)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.stat{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;background:rgba(11,11,16,.8);border:1px solid var(--line);padding:6px 10px;border-radius:8px;font-size:13px}
+.stat i{width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+.lfoot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.prog{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden}
+.prog b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--b),var(--p));animation:carga 3.2s ease-out forwards}
+.ltxt{font-size:13px;color:var(--mute);margin-bottom:6px}
+@keyframes carga{to{width:100%}}
+@media(prefers-reduced-motion:reduce){.prog b{animation:none;width:100%}}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+/* secciones */
+.dolor{background:var(--panel)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card ul{margin:8px 0 0;padding-left:18px;color:#cfcde0}.card li{margin:4px 0}
+.ico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:22px;counter-reset:s}
+.step{border-top:3px solid var(--line);padding-top:14px}
+.step b{display:block;font:700 28px 'Pixelify Sans',sans-serif;color:var(--g)}
+.ej{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.mapa{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);image-rendering:auto;display:block}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.n{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.n strong{display:block;font-size:30px;font-weight:800;line-height:1}
+.n span{font-size:14px;color:var(--mute)}
+.reglas{background:var(--panel)}
+.reglas ul{columns:2 300px;padding-left:18px;color:#cfcde0}.reglas li{margin:0 0 8px;break-inside:avoid}
+.cta{text-align:center;background:radial-gradient(700px 300px at 50% 0%,rgba(255,42,61,.18),transparent 70%),var(--bg)}
+.cta p{margin-inline:auto}
+.msg{max-width:640px;margin:18px auto 0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.msg pre{white-space:pre-wrap;margin:0 0 12px;font:15px/1.5 Rubik,sans-serif;color:#d9d7e8}
+.ok{color:var(--g);font-size:14px;margin-left:10px}
+footer{padding:26px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:820px){.hgrid,.ej{grid-template-columns:minmax(0,1fr)}.lmain{grid-template-columns:minmax(0,1fr)}.lside{display:none}}
+@media(max-width:600px){body{font-size:16px}.hero p{font-size:17px}.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="brand"><img src="logo.webp" alt="Logo de Assassins5412" width="96" height="96"><div><strong>Assassins5412</strong><span>Servidores de Minecraft para streamers</span></div></div>
+   <h1>Tu comunidad merece su propio servidor de Minecraft</h1>
+   <p>Lo armo, le pongo un launcher con el nombre de tu canal y lo administro. Tus seguidores tocan JUGAR y entran. Vos solo stremeás.</p>
+   <div class="acc"><a class="btn" href="#contacto">Quiero mi servidor</a><a class="btn alt" href="#ejemplo">Ver un servidor real</a></div>
+   <ul class="trust"><li>Launcher propio con tu marca</li><li>Administración mensual</li><li>Copias de seguridad</li><li>Solo cuentas originales</li></ul>
+  </div>
+  <figure class="shot"><div class="lw"><div class="lbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:6px">Assassins5412 Launcher</span></div><img src="launcher_real.webp" alt="Captura real del launcher de BlockMon1: logo, noticias del servidor y botón JUGAR" width="1136" height="708"></div><figcaption>Captura real del launcher de BlockMon1. El tuyo lleva el nombre y el logo de tu canal.</figcaption></figure>
+ </div>
+</section>
+
+<section class="band dolor">
+ <div class="wrap">
+  <h2>¿Te pasa esto en cada stream?</h2>
+  <div class="quotes"><div class="q">“¿Qué mods hay que bajar?”</div><div class="q">“No me deja entrar.”</div><div class="q">“¿Qué versión era?”</div><div class="q">“Alguien me rompió la casa.”</div></div>
+  <p class="mute">Media hora del directo se va en explicar cómo entrar. Con tu propio launcher, tus seguidores lo abren, se baja todo solo y entran al servidor correcto.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Qué incluye</h2>
+  <div class="cards">
+   <div class="card"><div class="ico" style="background:rgba(57,255,90,.14)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39ff5a" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z" fill="#39ff5a"/></svg></div><h3>Launcher con el nombre de tu canal</h3><ul><li>Baja Minecraft, los mods y su cargador (Fabric, Forge, NeoForge o Quilt) en la versión justa</li><li>Mods nuevos llegan solos a todos</li><li>Muestra si el servidor está prendido y tus noticias</li></ul></div>
+   <div class="card"><div class="ico" style="background:rgba(47,123,255,.16)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f7bff" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg></div><h3>Servidor armado, no un mundo vacío</h3><ul><li>Pueblos y zonas protegidas contra griefers</li><li>Economía con banco y tienda</li><li>Caminos, eventos y misiones para jugar en directo</li></ul></div>
+   <div class="card"><div class="ico" style="background:rgba(162,75,255,.16)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a24bff" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-2.4z"/></svg></div><h3>Administración del servidor</h3><ul><li>Si algo se rompe, lo arreglo</li><li>Mods nuevos sin dejar a nadie afuera</li><li>Copias de seguridad antes de cada cambio</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Cómo funciona</h2>
+  <div class="steps">
+   <div class="step"><b>1</b><h3>Me contás tu idea</h3><p class="mute">Qué tipo de servidor querés para tu comunidad y cuántos jugadores esperás.</p></div>
+   <div class="step"><b>2</b><h3>Lo armo</h3><p class="mute">Servidor, protecciones, mods y tu launcher con tu nombre.</p></div>
+   <div class="step"><b>3</b><h3>Compartís el launcher</h3><p class="mute">Lo dejás en tu Discord o en la bio. Tus seguidores tocan JUGAR.</p></div>
+   <div class="step"><b>4</b><h3>Yo lo mantengo</h3><p class="mute">Vos pedís cambios, yo los hago. Vos te dedicás al stream.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ejemplo" style="background:var(--panel)">
+ <div class="wrap ej">
+  <div>
+   <h2>Un servidor real: BlockMon1</h2>
+   <p>Servidor de Cobblemon (Pokémon en Minecraft) que armé y administro, con su propio launcher. Esto es lo que tiene hoy:</p>
+   <div class="nums">
+    <div class="n"><strong style="color:var(--g)">81</strong><span>mods sincronizados con el launcher</span></div>
+    <div class="n"><strong style="color:var(--b)">9</strong><span>pueblos con gimnasios</span></div>
+    <div class="n"><strong style="color:var(--p)">30</strong><span>zonas protegidas</span></div>
+    <div class="n"><strong style="color:var(--r)">1</strong><span>historia propia con misiones</span></div>
+   </div>
+   <p class="mute">También tiene estadio de batallas, banco, tienda, avisos de Pokémon raros y caminos de madera que unen todo el mapa.</p>
+  </div>
+  <figure style="margin:0"><img class="mapa" src="mapa.png" alt="Mapa de BlockMon1 con los caminos que unen los pueblos" width="590" height="530"><figcaption class="mute" style="font-size:14px;margin-top:8px">Mapa real de BlockMon1: en blanco, los caminos que unen el spawn con los pueblos (en rojo).</figcaption></figure>
+ </div>
+</section>
+
+<section class="band reglas">
+ <div class="wrap">
+  <h2>Todo en regla</h2>
+  <ul>
+   <li>Cada jugador entra con su cuenta original de Minecraft.</li>
+   <li>Minecraft y los mods se bajan de sus sitios oficiales.</li>
+   <li>Sin ventajas pagas dentro del juego: nada de “pay to win”.</li>
+   <li>El mundo es de tu comunidad: si un día querés irte, te llevás una copia.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band cta" id="contacto">
+ <div class="wrap">
+  <h2>Pedí tu servidor</h2>
+  <p class="mute">Escribime con tu idea y armamos tu propuesta. El precio depende de lo que quieras armar y de cuántos jugadores tengas.</p>
+  <p style="font-size:20px;font-weight:700"><svg width="26" height="20" viewBox="0 0 127 96" style="vertical-align:-3px;margin-right:8px" aria-hidden="true"><path fill="#5865F2" d="M107.7 8.1A105 105 0 0 0 81.5 0a72 72 0 0 0-3.4 6.8 97.7 97.7 0 0 0-29.1 0A72 72 0 0 0 45.6 0 105.9 105.9 0 0 0 19.4 8.1C2.8 32.6-1.7 56.6.5 80.2A105.7 105.7 0 0 0 32.7 96a77.7 77.7 0 0 0 6.9-11.1 68.4 68.4 0 0 1-10.8-5.2l2.7-2.1a75.6 75.6 0 0 0 64.3 0l2.7 2.1a68.7 68.7 0 0 1-10.9 5.2A77 77 0 0 0 94.5 96a105.3 105.3 0 0 0 32.2-15.8c2.6-27.3-4.5-51.1-19-72.1ZM42.5 65.7c-6.3 0-11.4-5.7-11.4-12.7s5-12.8 11.4-12.8 11.5 5.8 11.4 12.8-5 12.7-11.4 12.7Zm42.2 0c-6.3 0-11.4-5.7-11.4-12.7s5-12.8 11.4-12.8 11.5 5.8 11.4 12.8-5 12.7-11.4 12.7Z"/></svg>Buscame como <span style="color:var(--g)">Assassins5412</span> en TikTok, Kick, Twitch o <span style="color:#7b86ff">Discord</span></p>
+  <div class="msg">
+   <pre id="txt">Hola Assassins5412, quiero un servidor para mi comunidad.
+Mi canal:
+Qué tipo de servidor quiero:
+Cuántos jugadores más o menos:</pre>
+   <button class="btn" id="copiar" type="button">Copiar mensaje</button><span class="ok" id="ok" role="status"></span>
+  </div>
+ </div>
+</section>
+
+<section class="band legal" id="legal">
+ <div class="wrap">
+  <h2>Términos y privacidad</h2>
+  <p class="mute">Última actualización: 11 de diciembre de 2026.</p>
+
+  <details id="terminos">
+   <summary>Términos y condiciones del servicio</summary>
+   <div class="txt">
+    <h4>1. El servicio</h4>
+    <p>Assassins5412 arma, configura y administra servidores de Minecraft para creadores de contenido y sus comunidades, e incluye un launcher con el nombre del servidor del cliente. Lo que incluye cada pedido (tipo de servidor, mods, cantidad de jugadores, eventos) se acuerda por escrito antes de empezar.</p>
+    <h4>2. Pagos</h4>
+    <ul>
+     <li>El armado inicial se paga por adelantado. Una vez entregado el servidor, no se reembolsa.</li>
+     <li>La administración y el hosting se pagan por mes, por adelantado. Si un mes no se paga, la administración se pausa y el servidor puede quedar apagado hasta regularizar el pago.</li>
+     <li>Los precios se informan antes de cada pedido y pueden cambiar con aviso previo de 15 días.</li>
+    </ul>
+    <h4>3. Hosting y disponibilidad</h4>
+    <p>El servidor funciona en un proveedor de hosting externo. Se busca que esté disponible la mayor parte del tiempo, pero no se garantiza un funcionamiento sin interrupciones: cortes del proveedor, mantenimientos o fallas de terceros pueden apagarlo por un tiempo.</p>
+    <h4>4. Cuentas y reglas de Minecraft</h4>
+    <ul>
+     <li>Todos los jugadores deben entrar con una cuenta original de Minecraft. No se ofrecen ni se configuran accesos sin licencia.</li>
+     <li>El servidor sigue las reglas de uso de Minecraft de Mojang y Microsoft: no se venden ventajas dentro del juego que afecten la jugabilidad.</li>
+     <li>No se arman servidores con contenido ilegal, de odio o que ponga en riesgo a menores.</li>
+    </ul>
+    <h4>5. Propiedad</h4>
+    <ul>
+     <li>El mundo del servidor y lo que construye la comunidad es del cliente. Si el servicio termina, se le entrega una copia del mundo.</li>
+     <li>El launcher, su código y las herramientas de administración son de Assassins5412. El cliente y sus jugadores pueden usar el launcher mientras el servicio esté activo.</li>    </ul>
+    <h4>6. Copias de seguridad</h4>
+    <p>Se hace una copia antes de cada cambio importante y copias periódicas del mundo. Aun así, ninguna copia es infalible, y no se garantiza recuperar el 100% de los datos ante fallas graves del proveedor de hosting.</p>
+    <h4>7. Soporte</h4>
+    <p>Los pedidos de cambios y los problemas se reciben por Discord y se atienden en el menor tiempo posible. Las caídas que impiden jugar tienen prioridad sobre los cambios nuevos.</p>
+    <h4>8. Cancelación</h4>
+    <p>El cliente puede cancelar cuando quiera, avisando antes de que empiece el siguiente mes. Assassins5412 puede terminar el servicio si no se cumplen estos términos, avisando y entregando la copia del mundo.</p>
+    <h4>9. Responsabilidad</h4>
+    <p>Assassins5412 no se hace responsable por pérdidas causadas por terceros (proveedor de hosting, Mojang, Microsoft, autores de mods), ni por el comportamiento de los jugadores dentro del servidor. La moderación de la comunidad del cliente es responsabilidad del cliente, salvo que se acuerde otra cosa.</p>
+    <h4>10. Cambios</h4>
+    <p>Estos términos pueden actualizarse. Los cambios se publican en esta página con su fecha y se avisan a los clientes activos.</p>
+   </div>
+  </details>
+
+  <details id="privacidad">
+   <summary>Política de privacidad</summary>
+   <div class="txt">
+    <h4>Qué datos se usan</h4>
+    <ul>
+     <li><strong>De quien contrata:</strong> nombre del canal, usuario de Discord u otra red, y lo que escribas al pedir el servicio.</li>
+     <li><strong>De los jugadores en el servidor:</strong> nombre de usuario de Minecraft, su identificador (UUID), la dirección IP de conexión y los mensajes del chat, que el servidor guarda en sus registros como cualquier servidor de Minecraft.</li>
+     <li><strong>En el launcher:</strong> el launcher no pide ni guarda contraseñas. El inicio de sesión lo hace el launcher oficial de Minecraft con la cuenta de Microsoft de cada jugador.</li>
+    </ul>
+    <h4>Para qué se usan</h4>
+    <p>Solo para prestar el servicio: administrar el servidor, resolver problemas, moderar si el cliente lo pide y comunicarse con el cliente. Los datos no se venden ni se usan para publicidad.</p>
+    <h4>Con quién se comparten</h4>
+    <p>Solo con los servicios necesarios para que todo funcione: el proveedor de hosting del servidor y Discord para la comunicación. Cada uno tiene su propia política de privacidad.</p>
+    <h4>Cuánto tiempo se guardan</h4>
+    <p>Mientras el servicio esté activo. Al terminar, se entrega la copia del mundo al cliente, y los registros y las copias que queden se borran dentro de los 30 días.</p>
+    <h4>Tus derechos</h4>
+    <p>Cualquier jugador o cliente puede pedir por Discord qué datos suyos hay en el servidor, o que se borren. Los pedidos se responden en el menor tiempo posible.</p>
+    <h4>Menores de edad</h4>
+    <p>Muchos jugadores de Minecraft son menores. No se piden datos personales a los jugadores más allá de su nombre en el juego. Se recomienda a los padres acompañar el uso del juego y de Discord.</p>
+    <h4>Esta página</h4>
+    <p>Esta página no usa cookies propias ni formularios. Las letras se cargan desde Google Fonts, y la plataforma donde está alojada puede registrar datos técnicos de la visita.</p>
+   </div>
+  </details>
+ </div>
+</section>
+
+<footer>
+ <nav aria-label="Legales"><a href="#terminos">Términos y condiciones</a><a href="#privacidad">Política de privacidad</a><a href="#contacto">Contacto</a></nav>
+ Assassins5412 · Servidores de Minecraft para streamers. No es un producto oficial de Minecraft. No está aprobado ni asociado con Mojang ni Microsoft.
+</footer>
+
+<script>
+{
+ const abrir=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'})}};
+ addEventListener('hashchange',abrir);abrir();
+ const b=document.getElementById('copiar'),ok=document.getElementById('ok'),t=document.getElementById('txt');
+ b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(t.textContent);ok.textContent='Copiado. Pegalo en un mensaje.'}
+  catch(e){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent='Seleccionado: copialo con Ctrl+C.'}
+ });
+}
+</script>
+</body>
+</html>
